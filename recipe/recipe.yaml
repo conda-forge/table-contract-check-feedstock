@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.2.0"
+  version: "0.3.0"
 
 package:
   name: table-contract-check
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/vxxqv/table-contract-check/releases/download/v${{ version }}/table_contract_check-${{ version }}.tar.gz
-  sha256: 48e0215ca2f8be4471611833bddb514f6f2fec4d4a5fda7ece2f64b260c57a39
+  sha256: b1c339e7e3229b8fbd467f7f1ede738c8ad7f0771925a9c0267d815b332a9f60
 
 build:
   number: 0
@@ -43,7 +43,10 @@ tests:
         - examples/contract.toml
         - examples/baseline.csv
         - examples/rerun.csv
-    script: table-contract-check examples/contract.toml examples/baseline.csv examples/rerun.csv
+    script:
+      - table-contract-check examples/contract.toml examples/baseline.csv examples/rerun.csv
+      - table-contract-check --init examples/baseline.csv --key scenario --key replicate --numeric estimate --ignore run_id --output starter.toml
+      - table-contract-check starter.toml examples/baseline.csv examples/baseline.csv
 
 about:
   homepage: https://github.com/vxxqv/table-contract-check
