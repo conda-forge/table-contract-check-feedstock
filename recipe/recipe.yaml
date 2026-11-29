@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.3.0"
+  version: "0.4.0"
 
 package:
   name: table-contract-check
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/vxxqv/table-contract-check/releases/download/v${{ version }}/table_contract_check-${{ version }}.tar.gz
-  sha256: b1c339e7e3229b8fbd467f7f1ede738c8ad7f0771925a9c0267d815b332a9f60
+  sha256: a284411150df88bdf5e5461b28ec56ac373165a975ca209e118d1c13e8a1bc87
 
 build:
   number: 0
